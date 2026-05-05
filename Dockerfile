@@ -10,7 +10,9 @@ RUN apk add --no-cache \
     zip \
     unzip \
     libpng-dev \
-    oniguruma-dev
+    oniguruma-dev \
+    sqlite-dev \
+    sqlite
 
 # Install PHP extensions
 RUN docker-php-ext-install pdo pdo_sqlite mbstring pcntl bcmath gd
