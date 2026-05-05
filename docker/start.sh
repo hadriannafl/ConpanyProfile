@@ -24,6 +24,10 @@ else
     sed -i "s|^APP_KEY=.*|APP_KEY=$APP_KEY|" .env
 fi
 
+# Set nginx port from Railway $PORT env var (default 8080)
+PORT=${PORT:-8080}
+sed -i "s/listen 8080;/listen $PORT;/" /etc/nginx/nginx.conf
+
 # Ensure SQLite database file exists
 touch database/database.sqlite
 chown www-data:www-data database/database.sqlite
